@@ -1,0 +1,37 @@
+Tên đề: So sánh khả năng nén DFT, DCT, DWT trên sin tổng hợp
+1. Mô tả bài toán
+3 loại tín hiệu test, 3 biến đổi. Đánh giá RMSE theo K% hệ số giữ lại.
+2. Dữ liệu sử dụng
+Tự sinh 3 loại tín hiệu:
+fs=1000; N=4096; t=np.arange(N)/fs.
+s1 = 2*sin(2π·5·t) + sin(2π·10·t) # sin tổng hợp
+s2 = (s1 với xung Gauss tại t=2s, σ=10ms) # sin + xung
+s3 = np.random.randn(N) # nhiễu trắng
+
+3. File mẫu / Tài liệu tham khảo
+Notebook `DSP_BienDoiFourier_FullChiTiet.ipynb`, Bài 4.3 (cắt hệ số). pip install PyWavelets.
+4. Yêu cầu cụ thể
+1. Sinh 3 loại tín hiệu.
+2. Tính DFT, DCT (scipy.fft.dct), DWT (pywt.dwt with db4).
+3. Sắp |hệ số| giảm dần.
+4. Tái tạo với K = 5%, 10%, 25%, 50%.
+5. RMSE giữa gốc và tái tạo cho mỗi biến đổi và K.
+6. Đường cong &quot;RMSE vs K%&quot; cho 3 biến đổi (3 đồ thị, 1 cho mỗi tín hiệu).
+7. Bàn luận: biến đổi nào phù hợp tín hiệu nào?
+8. Liên hệ JPEG (DCT) và JPEG2000 (DWT).
+5. Hướng dẫn từng bước (pseudocode)
+Bước 1: s1, s2, s3 như mô tả.
+Bước 2: For signal in [s1, s2, s3]:
+Bước 3: X_dft = fft(signal); X_dct = scipy.fft.dct(signal, norm=&quot;ortho&quot;); cA, cD =
+pywt.dwt(signal, &quot;db4&quot;).
+Bước 4: For K_ratio: top K, reconstruct, RMSE.
+Bước 5: Plot 3 đường (DFT, DCT, DWT) cho mỗi signal.
+6. Gợi ý kỹ thuật và tham số
+
+DCT tốt cho s1 (trơn). DWT tốt cho s2 (xung sharp). Nhiễu trắng: cả 3 đều khó nén.
+7. Sản phẩm cần nộp
+ Báo cáo: DSP_BTL_K25DTCN268_NguyễnThanhNhã.docx (hoặc .pdf)
+ Code: DSP_BTL_K25DTCN268_NguyễnThanhNhã.ipynb
+ Ảnh/dataset đính kèm (nếu có) trong thư mục riêng.
+8. Phân bổ điểm
+Code 30% — Thuật toán 25% — Hình ảnh 20% — Phân tích 15% — Trình bày 10%. Tổng 10.0 điểm.
